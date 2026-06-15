@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메모리 반도체 산업의 이해</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap');
+
+        :root {
+            --bg-color: #0b1120;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(51, 65, 85, 0.8);
+            --transition-speed: 0.5s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 25%);
+        }
+
+        /* 16:9 Aspect Ratio Container */
+        .presentation-container {
+            position: relative;
+            width: 100vw;
+            height: 56.25vw;
+            max-height: 100vh;
+            max-width: 177.78vh;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Grid Background Pattern for Tech Vibe */
+        .grid-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(var(--border-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        /* Slide Container */
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            padding: 4rem 6rem;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed) ease-in-out, transform var(--transition-speed) ease-in-out;
+            transform: translateX(50px);
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        .slide.prev {
+            transform: translateX(-50px);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--text-main));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            color: var(--accent-cyan);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+        }
+
+        p, li {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        ul {
+            margin-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 1rem;
+        }
+
+        /* Layout Elements */
+        .content-wrap {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            flex: 1;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Diagrams & Visuals */
+        .diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .box {
+            border: 2px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: rgba(6, 182, 212, 0.1);
+            text-align: center;
+        }
+
+        .arrow {
+            color: var(--accent-cyan);
+            font-size: 2rem;
+        }
+
+        .pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pyramid-level {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--accent-green);
+            text-align: center;
+            padding: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .pyramid-level:nth-child(1) { width: 30%; background: rgba(6, 182, 212, 0.2); border-color: var(--accent-cyan); }
+        .pyramid-level:nth-child(2) { width: 50%; }
+        .pyramid-level:nth-child(3) { width: 70%; }
+        .pyramid-level:nth-child(4) { width: 90%; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.4rem;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--accent-cyan);
+            font-weight: 800;
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Title Slide Special Layout */
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title-slide h1 {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+        }
+
+        .title-slide p {
+            font-size: 2rem;
+            color: var(--accent-green);
+        }
+
+        /* Navigation & Controls */
+        .controls {
+            position: absolute;
+            bottom: 2rem;
+            right: 4rem;
+            z-index: 10;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(6, 182, 212, 0.2);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            z-index: 10;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 4rem;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <div class="grid-bg"></div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>메모리 반도체 산업의 이해</h1>
+            <p>IT/공학도 관점에서 본 구조, 시장, 그리고 미래</p>
+        </div>
+
+        <!-- Slide 2: Memory Hierarchy -->
+        <div class="slide">
+            <h2>1. 컴퓨터 시스템에서 메모리의 위치</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>메모리 계층 구조 (Memory Hierarchy)</h3>
+                    <p>속도와 용량, 비용의 트레이드오프를 해결하기 위한 계층적 설계</p>
+                    <ul style="margin-top:2rem;">
+                        <li><strong>상위:</strong> 빠르지만 비싸고 용량이 적음</li>
+                        <li><strong>하위:</strong> 느리지만 저렴하고 대용량</li>
+                    </ul>
+                </div>
+                <div class="card pyramid">
+                    <div class="pyramid-level">CPU 레지스터 (최고속)</div>
+                    <div class="pyramid-level">캐시 메모리 (SRAM)</div>
+                    <div class="pyramid-level">주기억장치 (DRAM)</div>
+                    <div class="pyramid-level">보조기억장치 (NAND / HDD)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Volatile vs Non-Volatile -->
+        <div class="slide">
+            <h2>2. 휘발성 메모리와 비휘발성 메모리</h2>
+            <div class="grid-2">
+                <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+                    <h3>휘발성 메모리 (Volatile)</h3>
+                    <ul>
+                        <li>전원이 꺼지면 데이터가 사라짐</li>
+                        <li>처리 속도가 매우 빠름</li>
+                        <li>주로 데이터의 <strong>작업 공간</strong>으로 활용</li>
+                        <li>대표: <strong>DRAM</strong>, SRAM</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent-green);">
+                    <h3>비휘발성 메모리 (Non-Volatile)</h3>
+                    <ul>
+                        <li>전원이 꺼져도 데이터가 유지됨</li>
+                        <li>처리 속도는 상대적으로 느림</li>
+                        <li>데이터의 <strong>영구 보관</strong> 목적으로 활용</li>
+                        <li>대표: <strong>NAND Flash</strong>, ROM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: DRAM -->
+        <div class="slide">
+            <h2>3. DRAM (Dynamic RAM) 구조와 특징</h2>
+            <div class="grid-2">
+                <div class="content-wrap">
+                    <ul>
+                        <li><strong>구조:</strong> 1개의 트랜지스터(1T) + 1개의 커패시터(1C)</li>
+                        <li><strong>특징:</strong> 커패시터에 전하를 저장하여 0과 1을 구분</li>
+                        <li><strong>Dynamic의 의미:</strong> 시간이 지나면 전하가 누설되므로 주기적으로 재충전(Refresh) 필요</li>
+                        <li><strong>핵심 과제:</strong> 미세화될수록 커패시터 용량 확보가 어려움 (High-K 물질 적용 등)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>1T-1C 셀 구조 모식도</h3>
+                    <div style="display:flex; justify-content:center; align-items:center; height:60%;">
+                        <div class="box" style="border-radius: 50%; width: 120px; height:120px;">Capacitor<br>(저장)</div>
+                        <div class="arrow">↔</div>
+                        <div class="box" style="border-radius: 0;">Transistor<br>(스위치)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: NAND Flash -->
+        <div class="slide">
+            <h2>4. NAND Flash 구조와 특징</h2>
+            <div class="grid-2">
+                <div class="content-wrap">
+                    <ul>
+                        <li><strong>구조:</strong> 플로팅 게이트(Floating Gate) 또는 차지 트랩(Charge Trap)에 전자 저장</li>
+                        <li><strong>특징:</strong> 절연막(Oxide)에 둘러싸여 있어 전원이 끊겨도 전자 유지</li>
+                        <li><strong>동작:</strong> 양자 터널링(Fowler-Nordheim Tunneling) 효과 이용</li>
+                        <li><strong>셀 타입:</strong> 셀당 저장 비트 수에 따라 SLC(1), MLC(2), TLC(3), QLC(4)로 구분</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Charge Trap 구조</h3>
+                    <div style="text-align:center; padding: 2rem;">
+                        <div style="background:#334155; padding: 10px; border:2px solid var(--text-muted); border-radius: 8px 8px 0 0;">Control Gate</div>
+                        <div style="background:rgba(6,182,212,0.5); padding: 5px; border-left:2px solid var(--text-muted); border-right:2px solid var(--text-muted);">Blocking Oxide</div>
+                        <div style="background:rgba(16,185,129,0.8); padding: 15px; color:white; font-weight:bold; border-left:2px solid var(--text-muted); border-right:2px solid var(--text-muted);">Charge Trap Layer (전자 저장)</div>
+                        <div style="background:rgba(6,182,212,0.5); padding: 5px; border-left:2px solid var(--text-muted); border-right:2px solid var(--text-muted);">Tunnel Oxide</div>
+                        <div style="background:#475569; padding: 10px; border:2px solid var(--text-muted); border-radius: 0 0 8px 8px;">Silicon Substrate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: DRAM vs NAND -->
+        <div class="slide">
+            <h2>5. DRAM vs NAND Flash 비교</h2>
+            <div class="card" style="padding: 1rem 2rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>DRAM</th>
+                            <th>NAND Flash</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color:var(--accent-cyan); font-weight:bold;">데이터 유지</td>
+                            <td>휘발성 (X)</td>
+                            <td>비휘발성 (O)</td>
+                        </tr>
+                        <tr>
+                            <td style="color:var(--accent-cyan); font-weight:bold;">속도</td>
+                            <td>매우 빠름 (ns 단위)</td>
+                            <td>느림 (μs 단위)</td>
+                        </tr>
+                        <tr>
+                            <td style="color:var(--accent-cyan); font-weight:bold;">접근 방식</td>
+                            <td>Random Access (바이트 단위)</td>
+                            <td>Block / Page 단위</td>
+                        </tr>
+                        <tr>
+                            <td style="color:var(--accent-cyan); font-weight:bold;">집적도 / 용량</td>
+                            <td>상대적으로 낮음 (GB 단위)</td>
+                            <td>매우 높음 (TB 단위)</td>
+                        </tr>
+                        <tr>
+                            <td style="color:var(--accent-cyan); font-weight:bold;">주요 용도</td>
+                            <td>PC/서버 주기억장치, 모바일 RAM</td>
+                            <td>SSD, USB, 스마트폰 저장장치</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 7: HBM -->
+        <div class="slide">
+            <h2>6. HBM (High Bandwidth Memory)과 AI</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>AI 시대의 메모리 병목현상</h3>
+                    <p>AI 연산(GPU/NPU) 속도는 급증했으나, 기존 메모리 대역폭이 이를 따라가지 못해 '폰 노이만 병목현상' 발생.</p>
+                    <h3 style="margin-top:2rem;">HBM의 해결책</h3>
+                    <ul>
+                        <li>여러 개의 DRAM을 수직으로 적층</li>
+                        <li><strong>TSV (Through Silicon Via):</strong> 실리콘 관통 전극을 통해 상하 칩 연결</li>
+                        <li>대역폭(데이터 전송 통로)을 획기적으로 넓힘</li>
+                    </ul>
+                </div>
+                <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                    <div style="position:relative; width:200px; height:200px;">
+                        <div style="position:absolute; bottom:0; width:100%; height:40px; background:#475569; border:2px solid var(--accent-cyan);">Base Die</div>
+                        <div style="position:absolute; bottom:45px; width:100%; height:30px; background:#334155; border:1px solid var(--text-muted); opacity:0.9;">Core DRAM</div>
+                        <div style="position:absolute; bottom:80px; width:100%; height:30px; background:#334155; border:1px solid var(--text-muted); opacity:0.9;">Core DRAM</div>
+                        <div style="position:absolute; bottom:115px; width:100%; height:30px; background:#334155; border:1px solid var(--text-muted); opacity:0.9;">Core DRAM</div>
+                        <div style="position:absolute; bottom:150px; width:100%; height:30px; background:#334155; border:1px solid var(--text-muted); opacity:0.9;">Core DRAM</div>
+                        <!-- TSV lines -->
+                        <div style="position:absolute; bottom:40px; left:30%; width:4px; height:140px; background:var(--accent-green);"></div>
+                        <div style="position:absolute; bottom:40px; right:30%; width:4px; height:140px; background:var(--accent-green);"></div>
+                    </div>
+                    <p style="margin-top:1rem; text-align:center;">HBM 적층 구조 (TSV)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: 3D NAND -->
+        <div class="slide">
+            <h2>7. 3D NAND와 집적도의 한계 돌파</h2>
+            <div class="grid-2">
+                <div class="content-wrap">
+                    <ul>
+                        <li><strong>2D NAND의 한계:</strong> 셀이 미세화될수록 셀 간 간섭(Interference) 현상 심화</li>
+                        <li><strong>3D 구조 전환:</strong> 단층 주택을 헐고 아파트를 짓는 개념</li>
+                        <li>수평(2D)으로 배열하던 셀을 수직(3D)으로 적층 (V-NAND)</li>
+                        <li><strong>장점:</strong>
+                            <ul>
+                                <li>집적도(용량) 획기적 증가</li>
+                                <li>셀 간 간격 확보로 신뢰성 및 속도 향상</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="diagram" style="flex-direction:column; height:100%;">
+                        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                            <div style="display:flex; gap:5px; margin-bottom:1rem;">
+                                <div style="width:20px; height:20px; background:var(--text-muted);"></div>
+                                <div style="width:20px; height:20px; background:var(--text-muted);"></div>
+                                <div style="width:20px; height:20px; background:var(--text-muted);"></div>
+                                <div style="width:20px; height:20px; background:var(--text-muted);"></div>
+                            </div>
+                            <p style="font-size:1.2rem;">2D Planar 구조 (면적 제약)</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                            <div style="display:flex; gap:10px; margin-bottom:1rem; align-items:flex-end;">
+                                <div style="width:30px; height:80px; background:linear-gradient(to top, var(--accent-cyan), transparent); border:1px solid var(--accent-cyan);"></div>
+                                <div style="width:30px; height:100px; background:linear-gradient(to top, var(--accent-green), transparent); border:1px solid var(--accent-green);"></div>
+                                <div style="width:30px; height:80px; background:linear-gradient(to top, var(--accent-cyan), transparent); border:1px solid var(--accent-cyan);"></div>
+                            </div>
+                            <p style="font-size:1.2rem;">3D 적층 구조 (200단 이상 진행 중)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Global Market -->
+        <div class="slide">
+            <h2>8. 글로벌 시장과 주요 기업</h2>
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>소수 과점화된 메모리 반도체 시장</h3>
+                <p>미세공정 전환에 천문학적인 투자 비용이 소요되어, 치킨 게임을 이겨낸 소수의 기업만이 살아남은 시장 구조.</p>
+            </div>
+            <div class="grid-2" style="gap: 1.5rem;">
+                <div class="card" style="padding: 1.5rem; border-color: var(--accent-cyan);">
+                    <h3 style="margin-bottom:0.5rem;">DRAM 시장 (빅 3)</h3>
+                    <ul style="font-size: 1.3rem;">
+                        <li><strong>Samsung Electronics (韓)</strong> - 압도적 1위</li>
+                        <li><strong>SK hynix (韓)</strong> - HBM 시장 선도</li>
+                        <li><strong>Micron Technology (美)</strong></li>
+                    </ul>
+                </div>
+                <div class="card" style="padding: 1.5rem; border-color: var(--accent-green);">
+                    <h3 style="margin-bottom:0.5rem;">NAND 시장</h3>
+                    <ul style="font-size: 1.3rem;">
+                        <li><strong>Samsung Electronics (韓)</strong></li>
+                        <li><strong>SK hynix / Solidigm (韓/美)</strong></li>
+                        <li><strong>Kioxia (日) / WDC (美)</strong></li>
+                        <li>Micron (美)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Summary -->
+        <div class="slide">
+            <h2>9. 핵심 정리</h2>
+            <div class="card">
+                <ul style="font-size: 1.6rem; line-height: 2;">
+                    <li><strong style="color:var(--accent-cyan);">메모리의 역할:</strong> 컴퓨터 시스템의 데이터 저장 및 작업 공간</li>
+                    <li><strong style="color:var(--accent-cyan);">DRAM:</strong> 빠르지만 휘발성, 1T1C 구조, 주기적 Refresh 필요</li>
+                    <li><strong style="color:var(--accent-green);">NAND Flash:</strong> 느리지만 비휘발성, 전하 저장 구조, 대용량화 유리</li>
+                    <li><strong style="color:var(--text-main);">기술 진화:</strong> 미세화 한계를 극복하기 위해 <strong>3D 적층(V-NAND)</strong> 및 <strong>수직 실리콘 관통 전극(HBM)</strong> 패키징 기술 발전</li>
+                    <li><strong style="color:var(--text-main);">시장 전망:</strong> AI의 발전으로 고성능, 고대역폭 메모리 수요 폭발적 증가 전망</li>
+                </ul>
+                <div style="text-align:center; margin-top: 3rem;">
+                    <h3 style="color:var(--text-main); font-size: 2rem;">Q & A</h3>
+                    <p>경청해 주셔서 감사합니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn" id="prevBtn" title="이전 슬라이드">◀</button>
+            <button class="btn" id="nextBtn" title="다음 슬라이드">▶</button>
+        </div>
+
+        <!-- Slide Number -->
+        <div class="slide-number" id="slideNumber">1 / 10</div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const slideNumber = document.getElementById('slideNumber');
+        
+        let currentSlide = 0;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                slide.classList.remove('prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update Progress Bar
+            const progress = ((currentSlide) / (slides.length - 1)) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Update Slide Number
+            slideNumber.innerText = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize
+        updateSlides();
+    </script>
+</body>
+</html>
